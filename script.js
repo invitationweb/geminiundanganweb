@@ -7,6 +7,8 @@ const submitBtn = document.getElementById("submitBtn");
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
+let loadedQuestions = [];
+
 // Mengambil daftar pertanyaan dari Google Sheets
 function loadQuestions() {
   const endpoint = window.APP_CONFIG?.GOOGLE_SCRIPT_URL;
@@ -26,9 +28,10 @@ function loadQuestions() {
       return;
     }
 
+    loadedQuestions = result.questions || [];
     questionsBox.innerHTML = "";
 
-    result.questions.forEach((question) => {
+    loadedQuestions.forEach((question) => {
       const field = document.createElement("div");
       field.className = "field";
 
@@ -75,8 +78,7 @@ function loadQuestions() {
   };
 
   const script = document.createElement("script");
-  script.src =
-    endpoint + "?callback=" + callbackName;
+  script.src = endpoint + "?callback=" + callbackName;
 
   script.onerror = function () {
     questionsBox.textContent =
@@ -88,6 +90,45 @@ function loadQuestions() {
 }
 
 loadQuestions();
+
+// Membuat ringkasan pesanan untuk WhatsApp
+function createWhatsAppMessage(data) {
+  let message = "Halo Gemini Undangan Web, saya ingin mengonfirmasi pesanan.\n\n";
+  message += "RINGKASAN PESANAN\n";
+
+  loadedQuestions.forEach((question) => {
+    const value = data[question.id];
+
+    if (value) {
+      message += question.label + ": " + value + "\n";
+    }
+  });
+
+  message += "\nMohon dibantu untuk proses pesanan saya. Terima kasih.";
+
+  return message;
+}
+
+// Menampilkan tombol WhatsApp
+function showWhatsAppButton(data) {
+  const phone = window.APP_CONFIG?.ADMIN_WHATSAPP;
+
+  if (!phone) return;
+
+  const message = createWhatsAppMessage(data);
+  const link = document.createElement("a");
+
+  link.href =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "whatsapp-button";
+  link.textContent = "Konfirmasi via WhatsApp";
+
+  statusBox.appendChild(document.createElement("br"));
+  statusBox.appendChild(link);
+}
 
 // Mengirim pesanan
 form.addEventListener("submit", async (event) => {
@@ -121,11 +162,13 @@ form.addEventListener("submit", async (event) => {
     });
 
     showStatus(
-      "Permintaan pengiriman sudah dilakukan. Silakan cek Google Sheets untuk memastikan pesanan masuk.",
+      "Permintaan pengiriman sudah dilakukan. Silakan tekan tombol WhatsApp untuk mengonfirmasi pesanan kepada admin.",
       "success"
     );
 
+    showWhatsAppButton(data);
     form.reset();
+
   } catch (error) {
     showStatus(
       "Pengiriman gagal. Periksa koneksi internet lalu coba lagi.",
