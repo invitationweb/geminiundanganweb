@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -5,63 +6,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263b32">
   <title>Gemini Undangan Web | Form Pemesanan</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">✦</span> geminiundanganweb.com</a>
+    <a class="brand" href="#">
+      <span class="brand-mark">✦</span>
+      geminiundanganweb.com
+    </a>
     <span class="top-note">FORM PEMESANAN ONLINE</span>
   </header>
+
   <main>
     <section class="hero">
       <div class="eyebrow">MOMEN SPESIAL, CERITA ISTIMEWA</div>
       <h1>Mulai cerita indahmu<br><em>bersama kami.</em></h1>
-      <p>Isi detail pemesanan di bawah ini. Tim kami akan menghubungi Anda untuk konfirmasi dan proses selanjutnya.</p>
-      <div class="hero-line"><span></span><small>FORM ORDER UNDANGAN DIGITAL</small><span></span></div>
+      <p>
+        Isi detail pemesanan di bawah ini.
+        Tim kami akan menghubungi Anda untuk konfirmasi.
+      </p>
+
+      <div class="hero-line">
+        <span></span>
+        <small>FORM ORDER UNDANGAN DIGITAL</small>
+        <span></span>
+      </div>
     </section>
 
     <section class="form-card">
       <div class="form-heading">
-        <div><div class="step">01 — DETAIL PEMESAN</div><h2>Data pemesan</h2></div>
+        <div>
+          <div class="step">01 — DETAIL PEMESANAN</div>
+          <h2>Formulir pemesanan</h2>
+        </div>
         <span class="required">* Wajib diisi</span>
       </div>
+
       <form id="orderForm">
-        <div class="field-grid">
-          <label>Nama lengkap <b>*</b><input name="nama" autocomplete="name" placeholder="Nama Anda" required></label>
-          <label>Nomor WhatsApp <b>*</b><input name="whatsapp" inputmode="tel" placeholder="08xxxxxxxxxx" required></label>
-          <label class="full">Email (opsional)<input name="email" type="email" placeholder="nama@email.com"></label>
+        <div id="dynamicQuestions" class="field-grid">
+          <p>Memuat pertanyaan formulir...</p>
         </div>
 
-        <div class="section-divider"><span>02 — DETAIL ACARA</span></div>
-        <div class="field-grid">
-          <label>Jenis acara <b>*</b>
-            <select name="jenis_acara" required><option value="">Pilih jenis acara</option><option>Pernikahan</option><option>Khitanan</option><option>Ulang tahun</option><option>Aqiqah</option><option>Acara lainnya</option></select>
-          </label>
-          <label>Tanggal acara <b>*</b><input name="tanggal_acara" type="date" required></label>
-          <label>Nama pasangan / yang ber acara <b>*</b><input name="nama_acara" placeholder="Contoh: Andi &amp; Sinta" required></label>
-          <label>Lokasi acara<input name="lokasi_acara" placeholder="Nama gedung / alamat"></label>
-        </div>
+        <label class="consent">
+          <input type="checkbox" required>
+          <span>
+            Saya memastikan data yang diisi sudah benar dan
+            bersedia dihubungi oleh tim untuk konfirmasi pesanan.
+            <b>*</b>
+          </span>
+        </label>
 
-        <div class="section-divider"><span>03 — PILIHAN UNDANGAN</span></div>
-        <div class="field-grid">
-          <label>Paket undangan <b>*</b>
-            <select name="paket" required><option value="">Pilih paket</option><option value="Paket hemat - Rp25.000">Paket hemat — Rp25.000</option><option value="Paket lengkap - Rp75.000">Paket lengkap — Rp75.000</option></select>
-          </label>
-          <label>Referensi desain / tema<input name="tema" placeholder="Contoh: Minimalis sage, floral"></label>
-          <label class="full">Catatan tambahan<textarea name="catatan" rows="4" placeholder="Tulis kebutuhan khusus atau informasi lainnya..."></textarea></label>
-        </div>
+        <button id="submitBtn" type="submit">
+          <span>Kirim pesanan</span>
+          <span aria-hidden="true">↗</span>
+        </button>
 
-        <label class="consent"><input type="checkbox" required><span>Saya memastikan data yang diisi sudah benar dan bersedia dihubungi oleh tim untuk konfirmasi pesanan. <b>*</b></span></label>
-        <button id="submitBtn" type="submit"><span>Kirim pesanan</span><span aria-hidden="true">↗</span></button>
-        <p class="privacy">Data pesanan hanya digunakan untuk keperluan pemrosesan order undangan Anda.</p>
+        <p class="privacy">
+          Data pesanan hanya digunakan untuk keperluan pemrosesan order.
+        </p>
+
         <div id="status" class="status" role="status" aria-live="polite"></div>
       </form>
     </section>
-    <footer>© <span id="year"></span> geminiundanganweb.com · Dibuat untuk momen berharga.</footer>
+
+    <footer>
+      © <span id="year"></span> geminiundanganweb.com · Dibuat untuk momen berharga.
+    </footer>
   </main>
+
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
